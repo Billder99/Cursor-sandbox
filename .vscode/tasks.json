@@ -1,0 +1,33 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build task list",
+            "type": "shell",
+            "command": "gcc",
+            "args": ["-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude", "src/main.c", "src/task.c", "-o", "build/task_list.exe"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$gcc"],
+            "group": { "kind": "build", "isDefault": true },
+            "detail": "Build the task list with GCC warnings and debug symbols"
+        },
+        {
+            "label": "Build tests",
+            "type": "shell",
+            "command": "gcc",
+            "args": ["-Wall", "-Wextra", "-Wpedantic", "-g", "-Iinclude", "tests/test_task.c", "src/task.c", "-o", "build/test_task.exe"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$gcc"],
+            "detail": "Build the task-list tests"
+        },
+        {
+            "label": "Run Tests",
+            "type": "shell",
+            "dependsOn": "Build tests",
+            "command": "build/test_task.exe",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": [],
+            "detail": "Run the task-list test executable"
+        }
+    ]
+}
